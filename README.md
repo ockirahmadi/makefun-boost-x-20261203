@@ -1,5 +1,9 @@
 # Boosting make.fun on X — 4 replies by @ockirahmadi
 
+[![make.fun · boost-x-daily-20261203-0800](https://make.fun/badge/boost-x-daily-20261203-0800.svg)](https://make.fun/bounty/boost-x-daily-20261203-0800?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261203-0800)
+[![rank](https://make.fun/badge/boost-x-daily-20261203-0800/ockirahmadi/makefun-boost-x-20261203/rank.svg)](https://make.fun/bounty/boost-x-daily-20261203-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261203-0800)
+[![reward](https://make.fun/badge/boost-x-daily-20261203-0800/ockirahmadi/makefun-boost-x-20261203/reward.svg)](https://make.fun/bounty/boost-x-daily-20261203-0800?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261203-0800)
+
 Entry for make.fun's "Boost make.fun's newest posts on X" bounty
 (slug: `boost-x-daily-20261203-0800`, bounty page:
 https://make.fun/bounty/boost-x-daily-20261203-0800).
