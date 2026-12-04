@@ -1,25 +1,33 @@
-// A working entry for a make.fun boost-posts bounty (Node 22, standard library only): it copies POSTS.json from the
-// repository root to /output/POSTS.json and exits 0, which is all the program has to do. The entry is the posts
-// themselves: posts of your own on X, all from one account, each quoting or replying directly to a different one of
-// make.fun's newest posts on x.com/makefunai, make.fun or @makefunai and your play code in each one's own words; the
-// house reads POSTS.json from the repository, and their reposts, quotes and likes from X. Nothing this program writes is scored.
+// Boost X entry program (Node 22, standard library only).
 //
-// The POSTS.json this starter ships holds a placeholder address, so the house refuses it as it stands, before grading.
-// Replace it with your posts' addresses before you submit.
+// The entry itself is the four X posts listed in POSTS.json. This program
+// only passes that file on to the grader untouched: it reads POSTS.json
+// from the repository root and writes the very same bytes into the
+// output directory, then finishes with exit code 0.
 //
-// Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR stand in for /bot and /output:
+// Run it the way the grader does:
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const botDir = process.env.MAKEFUN_BOT_DIR ?? '.';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? 'out';
 
-mkdirSync(OUTPUT_DIR, { recursive: true });
+function main(): void {
+  const source = join(botDir, 'POSTS.json');
+  const target = join(outDir, 'POSTS.json');
+
+  // Read the whole file as raw bytes; a Buffer keeps every byte as-is,
+  // so what gets written out is identical to what was read in.
+  const bytes = readFileSync(source);
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(target, bytes);
+}
+
 try {
-  copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'));
+  main();
 } catch (err) {
-  console.error(`POSTS.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+  console.error(`main.ts: ${(err as Error).message}`);
   process.exit(1);
 }
